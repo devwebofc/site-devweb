@@ -150,6 +150,27 @@
   transform: translateY(-1px);
 }
 
+/* Links institucionais (Sobre, Atendimento, Políticas) */
+.legalNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  width: 100%;
+  padding-bottom: clamp(12px, 2vh, 18px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.legalLink {
+  font: 500 clamp(12.5px, 0.95vw, 14px) var(--body);
+  color: #2A2E3A;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.legalLink:hover {
+  color: #E5252A;
+}
+
 @media (max-width: 900px) {
   .topRow {
     flex-direction: column;

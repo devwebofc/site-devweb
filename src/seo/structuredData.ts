@@ -1,5 +1,7 @@
 import { SITE } from './siteConfig';
 import { QA } from '../pages/home/data/faq';
+import { SUPPORT_FAQ } from '../pages/info/supportData';
+import { RouteInfo, ROUTES } from '../routes';
 
 const stripHtml = (html: string) => html.replace(/<[^>]+>/g, '');
 
@@ -21,10 +23,22 @@ const SERVICES = [
   },
 ];
 
-/** Grafo JSON-LD (schema.org) da página inicial. */
-export function buildStructuredData() {
+const faqPage = (id: string, items: { q: string; a: string }[]) => ({
+  '@type': 'FAQPage',
+  '@id': id,
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: stripHtml(item.a) },
+  })),
+});
+
+/** Grafo JSON-LD (schema.org) de cada página. */
+export function buildStructuredData(route: RouteInfo = ROUTES[0]) {
   const org = `${SITE.url}/#organization`;
   const website = `${SITE.url}/#website`;
+  const isHome = route.path === '/';
+  const pageUrl = isHome ? `${SITE.url}/` : `${SITE.url}${route.path}`;
 
   return {
     '@context': 'https://schema.org',
@@ -78,25 +92,29 @@ export function buildStructuredData() {
         publisher: { '@id': org },
       },
       {
-        '@type': 'WebPage',
-        '@id': `${SITE.url}/#webpage`,
-        url: `${SITE.url}/`,
-        name: SITE.title,
-        description: SITE.description,
+        '@type': route.schemaType,
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: route.title,
+        description: route.description,
         inLanguage: 'pt-BR',
         isPartOf: { '@id': website },
         about: { '@id': org },
         primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE.url}/og-image.jpg` },
+        ...(isHome
+          ? {}
+          : {
+              breadcrumb: {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE.url}/` },
+                  { '@type': 'ListItem', position: 2, name: route.label, item: pageUrl },
+                ],
+              },
+            }),
       },
-      {
-        '@type': 'FAQPage',
-        '@id': `${SITE.url}/#faq`,
-        mainEntity: QA.map((item) => ({
-          '@type': 'Question',
-          name: item.q,
-          acceptedAnswer: { '@type': 'Answer', text: stripHtml(item.a) },
-        })),
-      },
+      ...(isHome ? [faqPage(`${SITE.url}/#faq`, QA)] : []),
+      ...(route.key === 'atendimento' ? [faqPage(`${pageUrl}#faq`, SUPPORT_FAQ)] : []),
     ],
   };
 }

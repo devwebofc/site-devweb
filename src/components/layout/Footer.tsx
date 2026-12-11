@@ -3,9 +3,18 @@ import styles from './Footer.module.css';
 
 interface FooterProps {
   onOpenBriefing?: () => void;
+  isHome?: boolean;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenBriefing }) => {
+const LEGAL_LINKS = [
+  ['/sobre', 'Sobre a agência'],
+  ['/central-de-atendimento', 'Central de Atendimento'],
+  ['/politica-de-privacidade', 'Política de Privacidade'],
+  ['/politica-de-cookies', 'Política de Cookies'],
+];
+
+export const Footer: React.FC<FooterProps> = ({ onOpenBriefing, isHome = true }) => {
+  const base = isHome ? '' : '/';
   const scrollToTop = (e: React.MouseEvent) => {
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -31,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBriefing }) => {
         {/* Top Header Row */}
         <div className={styles.topRow}>
           <a
-            href="#briefing"
+            href={`${base}#briefing`}
             onClick={handleTalkClick}
             className={styles.talkLink}
           >
@@ -39,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBriefing }) => {
           </a>
 
           <div className={styles.linksGroup}>
-            <a href="#conecta" className={styles.linkItem}>
+            <a href={`${base}#conecta`} className={styles.linkItem}>
               Conecta
             </a>
             <a href="mailto:devwebofc@gmail.com" className={styles.linkItem}>
@@ -83,6 +92,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBriefing }) => {
 
         {/* Bottom Bar */}
         <div className={styles.bottomBar}>
+          <nav aria-label="Institucional" className={styles.legalNav}>
+            {LEGAL_LINKS.map(([href, label]) => (
+              <a key={href} href={href} className={styles.legalLink}>
+                {label}
+              </a>
+            ))}
+          </nav>
           <span className={styles.copyright}>
             © 2026 DEVWEB. TODOS OS DIREITOS RESERVADOS.
           </span>
