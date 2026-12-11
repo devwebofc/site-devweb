@@ -7,7 +7,7 @@ import './styles/global.css';
 const container = document.getElementById('root') as HTMLElement;
 const app = (
   <React.StrictMode>
-    <App />
+    <App path={window.location.pathname} />
   </React.StrictMode>
 );
 

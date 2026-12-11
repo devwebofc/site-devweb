@@ -5,9 +5,22 @@ import logoWhiteImg from '../../assets/images/devweb-logo-white.webp';
 
 interface HeaderProps {
   onOpenBriefing?: () => void;
+  /** Na página inicial os links são âncoras; nas internas, apontam para a inicial */
+  isHome?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenBriefing }) => {
+const NAV = [
+  ['servicos', 'Serviços'],
+  ['conecta', 'Conecta'],
+  ['projetos', 'Projetos'],
+  ['processo', 'Como trabalhamos'],
+  ['equipe', 'Equipe'],
+  ['resultados', 'Resultados'],
+  ['duvidas', 'Dúvidas'],
+];
+
+export const Header: React.FC<HeaderProps> = ({ onOpenBriefing, isHome = true }) => {
+  const base = isHome ? '' : '/';
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -62,9 +75,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBriefing }) => {
               root.classList.remove('nav-on');
             }
           } else {
-            // Above presence (Hero / Manifesto) - header stays hidden
-            setHeaderVisible(false);
-            root.classList.remove('nav-on');
+            // Above presence (Hero / Manifesto) - header stays hidden.
+            // Internal pages (no #presenca) show it at the top and when scrolling up.
+            const show = !isHome && (currentY < 80 || diff < -6);
+            const hide = !isHome && diff > 6 && currentY >= 80;
+            if (isHome || hide) {
+              setHeaderVisible(false);
+              root.classList.remove('nav-on');
+            } else if (show) {
+              setHeaderVisible(true);
+              root.classList.add('nav-on');
+            }
           }
 
           lastY = currentY;
@@ -115,7 +136,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBriefing }) => {
   return (
     <header className={`${styles.header} ${headerVisible ? styles.visible : ''} ${isMenuOpen ? styles.open : ''}`}>
       <div className={`wrap ${styles.nav}`}>
-        <a className={styles.logo} href="#topo" aria-label="DevWeb, início" onClick={closeMenu}>
+        <a className={styles.logo} href={isHome ? '#topo' : '/'} aria-label="DevWeb, início" onClick={closeMenu}>
           <img
             src={theme === 'dark' ? logoWhiteImg : logoImg}
             alt="DevWeb"
@@ -126,13 +147,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBriefing }) => {
 
         <nav aria-label="Principal" className={styles.desktopNav}>
           <ul className={styles.menu}>
-            <li><a href="#servicos">Serviços</a></li>
-            <li><a href="#conecta">Conecta</a></li>
-            <li><a href="#projetos">Projetos</a></li>
-            <li><a href="#processo">Como trabalhamos</a></li>
-            <li><a href="#equipe">Equipe</a></li>
-            <li><a href="#resultados">Resultados</a></li>
-            <li><a href="#duvidas">Dúvidas</a></li>
+            {NAV.map(([id, label]) => (
+              <li key={id}>
+                <a href={`${base}#${id}`}>{label}</a>
+              </li>
+            ))}
           </ul>
         </nav>
 
@@ -158,7 +177,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBriefing }) => {
 
           <a
             className={styles.ctaDesktop}
-            href="#briefing"
+            href={`${base}#briefing`}
             onClick={(e) => {
               if (onOpenBriefing) {
                 e.preventDefault();
@@ -193,13 +212,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBriefing }) => {
       {/* Mobile Drawer */}
       <div className={styles.mobilePanel} id="mp">
         <ul>
-          <li><a href="#servicos" onClick={closeMenu}>Serviços</a></li>
-          <li><a href="#conecta" onClick={closeMenu}>Conecta</a></li>
-          <li><a href="#projetos" onClick={closeMenu}>Projetos</a></li>
-          <li><a href="#processo" onClick={closeMenu}>Como trabalhamos</a></li>
-          <li><a href="#equipe" onClick={closeMenu}>Equipe</a></li>
-          <li><a href="#resultados" onClick={closeMenu}>Resultados</a></li>
-          <li><a href="#duvidas" onClick={closeMenu}>Dúvidas</a></li>
+          {NAV.map(([id, label]) => (
+            <li key={id}>
+              <a href={`${base}#${id}`} onClick={closeMenu}>
+                {label}
+              </a>
+            </li>
+          ))}
           <li>
             <a
               href="https://wa.me/5534997315975"
