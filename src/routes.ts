@@ -2,7 +2,7 @@
  * Páginas do site. Cada rota vira um HTML pré-renderizado próprio no build
  * (dist/<slug>.html), com título, descrição, canonical e sitemap próprios.
  */
-export type RouteKey = 'home' | 'sobre' | 'cookies' | 'privacidade' | 'atendimento';
+export type RouteKey = 'home' | 'cookies' | 'privacidade' | 'atendimento';
 
 export interface RouteInfo {
   key: RouteKey;
@@ -12,7 +12,7 @@ export interface RouteInfo {
   title: string;
   description: string;
   /** Tipo schema.org da página */
-  schemaType: 'WebPage' | 'AboutPage' | 'ContactPage';
+  schemaType: 'WebPage' | 'ContactPage';
 }
 
 export const ROUTES: RouteInfo[] = [
@@ -24,15 +24,6 @@ export const ROUTES: RouteInfo[] = [
     description:
       'Criação de sites, landing pages e sistemas web em Patrocínio-MG e todo o Brasil. Sites rápidos, responsivos e prontos para o Google. A partir de R$ 790.',
     schemaType: 'WebPage',
-  },
-  {
-    key: 'sobre',
-    path: '/sobre',
-    label: 'Sobre a agência',
-    title: 'Sobre a DevWeb | Agência de Criação de Sites em Patrocínio-MG',
-    description:
-      'Conheça a DevWeb, agência de Patrocínio-MG que cria landing pages, sites institucionais e sistemas web sob medida para empresas de todo o Brasil.',
-    schemaType: 'AboutPage',
   },
   {
     key: 'atendimento',

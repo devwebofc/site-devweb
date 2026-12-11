@@ -220,11 +220,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBriefing, isHome = true })
             </li>
           ))}
           <li>
-            <a href="/sobre" onClick={closeMenu}>
-              Sobre a agência
-            </a>
-          </li>
-          <li>
             <a
               href="https://wa.me/5534997315975"
               target="_blank"

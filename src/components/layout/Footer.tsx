@@ -7,7 +7,6 @@ interface FooterProps {
 }
 
 const LEGAL_LINKS = [
-  ['/sobre', 'Sobre a agência'],
   ['/central-de-atendimento', 'Central de Atendimento'],
   ['/politica-de-privacidade', 'Política de Privacidade'],
   ['/politica-de-cookies', 'Política de Cookies'],

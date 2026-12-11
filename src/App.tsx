@@ -2,14 +2,12 @@ import React, { useState, useEffect } from 'react';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import HomePage from './pages/home/HomePage';
-import AboutPage from './pages/info/AboutPage';
 import SupportPage from './pages/info/SupportPage';
 import PrivacyPage from './pages/info/PrivacyPage';
 import CookiesPage from './pages/info/CookiesPage';
 import { RouteKey, resolveRoute } from './routes';
 
 const INFO_PAGES: Record<Exclude<RouteKey, 'home'>, React.FC> = {
-  sobre: AboutPage,
   atendimento: SupportPage,
   privacidade: PrivacyPage,
   cookies: CookiesPage,
